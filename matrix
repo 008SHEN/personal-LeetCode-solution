@@ -1,0 +1,16 @@
+So even though columns look vertical, we count them by checking how many elements are in each horizontal row.
+row = len(matix)
+column=len(matix[0])
+matrix = [
+    [1, 2, 3],   # row 0
+    [4, 5, 6],   # row 1
+    [7, 8, 9]    # row 2
+]
+1  ← row 0, column 0
+4  ← row 1, column 0
+7  ← row 2, column 0
+matrix has 2 lists → 2 rows
+
+matrix[0] is [1, 2, 3] → has 3 items → 3 columns
+ [1, 2, 3],   # row 0
+    [4, 5, 6], 
