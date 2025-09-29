@@ -1,0 +1,31 @@
+def main():
+    print("yes")
+    return 2
+If you do:
+result = 10 / main()
+if 2==main():
+    print(main)
+you can see that no matter what to do as long as you call function like this main() it will call no matter what you do 
+even you do  x=main() this will call main() also  
+the most reason we use closure 闭包 is becuse if we do nest function def we dont need creaate the global varibales and global varibales 
+has risky that been replace if you dont careful . and use clourse can aviod such problem 
+
+
+Any assignment to a variable anywhere inside a function makes it local by default.
+if you do  
+y = 5
+def f():
+    return y + 1  # ✅ no local assignment, Python uses global y
+print(f())  # 6  this be use global
+but if you do this way is wrong way 
+y=5
+def f():
+    y+=1
+    return y error will be UnboundLocalError
+    as long as in your local dont use assignment to update the global value directlly  you are good 
+LEGB (Local → Enclosing → Global → Built-in) 
+
+what is def 
+def is not just “code” → it creates a function object
+the def is type of function not int or str 
+this is type of function def ab():

@@ -50,3 +50,31 @@ class Solution(object):
         else: 
             return 0 
                 
+
+
+class Solution(object):
+    def minSubArrayLen(self, target, nums):
+        left = 0
+        minlen = len(nums) + 1
+        total = 0
+        windowsize = 0
+
+        for right in range(len(nums)):
+            windowsize += 1
+            total += nums[right]
+
+            while total >= target:
+                minlen = min(minlen, windowsize)
+                total -= nums[left]
+                left += 1
+                windowsize -= 1
+
+        if minlen == len(nums) + 1: #this says if the minlen didnt change 
+        #means there is none of the them are equal to it . 
+            return 0
+        else:
+            return minlen
+        # dont move left in for loop use +- to remove that old leftvaule 
+        #and move left to right by +=1 , and remove the size when by one each time find better 
+        # one thing remember move 1 loop find all answers dont need loop many time 
+

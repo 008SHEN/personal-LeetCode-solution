@@ -1,0 +1,410 @@
+🏗️ 1. What’s a class?
+
+A class is like a blueprint for making objects.
+An object is an instance (actual thing built from the class).
+class Dog:
+    def __init__(self, name):  # constructor runs when you create a Dog
+        self.name = name
+
+d = Dog("Lucky")
+print(d.name)   # Lucky
+class中的任何 def 都会变成方法 inside def all call it method 。 Python 会自动给出第一个参数 → 对象本身（称为 self）
+🏗️ 2. What’s a def inside class?
+A function inside a class = method.
+Methods are just like functions, but they belong to an object.
+First parameter is usually called self → it represents the object itself.
+
+
+🏗️ 4. When do you need self?
+✅ Use self:
+When you want to store data in the object (self.name)
+When you want to use object data inside methods
+Example:
+class BankAccount:
+    def __init__(self, balance):
+        self.balance = balance   # object has its own balance
+    def deposit(self, amount):
+        self.balance += amount   # modify this object’s balance
+a = BankAccount(500)
+a.deposit(100)
+BankAccount.deposit(a)
+print(a.balance)   # 600
+🏗️ 5. When do you NOT need self?
+If the method doesn’t care about the object.
+
+Example: a “helper” function that only uses its own input.
+
+class Math:
+    def square(self, x):    # uses self (called on object)
+        return x * x
+
+    @staticmethod          # ❌ no self
+    def add(a, b):
+        return a + b
+
+m = Math()
+print(m.square(4))   # 16
+print(Math.add(2, 3))  # 5   (works without an object!)
+
+
+
+🏗️ 6. Special method: __init__
+do not use return in init init is automatically play
+Runs when you create the object.
+
+Always has self as first parameter, because it builds the object.
+
+class Student:
+    def __init__(self, name, grade):
+        self.name = name
+        self.grade = grade
+
+s = Student("Ava", "A")
+print(s.name, s.grade)   # Ava A
+
+🏗️ 7. Summary Rules
+
+
+Without self, methods wouldn’t know which car’s gas tank to check
+
+1!!!!! 
+class Dog:
+    def __init__(self, name):   # constructor
+        self.name = name
+    def bark(self):             # normal method
+        print(self.name, "says Woof!")
+
+d = Dog("Lucky")    # __init__ runs here, sets self.name = "Lucky"
+d.bark()            # must be called separately
+当你像这样“调用一个类”时
+d = Dog("Lucky")
+Python does these steps under the hood:
+
+Create an empty Dog object in memory.
+
+Call the special method __init__ with that object as self:
+
+Dog.__init__(d, "Lucky")
+
+After __init__ runs, Python returns the new object into d.
+
+👉 That’s why __init__ always runs automatically — it’s the constructor. Its job is to set up the object.
+
+python only automatically call the init to create object like this 
+d=Dog("bb") this will not  call the inside method like def bark()
+you need do like d.bark() or there is another way to access 
+
+如果需要，您可以在 __init__ 中自动运行其他方法：
+class Dog:
+    def __init__(self, name):
+        self.name = name
+        self.bark()   # call bark automatically we add the bark inside the init 
+
+    def bark(self):
+        print(self.name, "says Woof!")
+
+d = Dog("Bella")   # calls __init__, which also calls bark   Bella says Woof!
+When you do:
+d1 = Dog("Bella")
+d2 = Dog("Lucky")
+Python makes a new empty object in memory.
+Calls __init__, giving that object as self.
+Fills it with its own data (attributes). the attributes is  those self stuff inside init 
+
+   def __init__(self, name,title,left,stack):
+   
+        self.name = n # this is attributes
+        # the self.name = name or any you dont need always assgin it to the same name 
+        self.bark()# you do self.bakr() when you do bark() is call the function thats why we you send the parameter in to it iwll printout 
+        # check d1 d2 
+        self.stack=stack # this is attributes
+        self.left=left
+    
+    def bark(self):
+        print(self.name, "says Woof!")
+d1 = Dog("Bella")# Bella says Woof!
+d2 = Dog("Lucky")# Lucky says Woof!
+
+👉 d1 and d2 = separate objects, each with their own self.name.
+因此 d1 和 d2 是内存中的两个独立的盒子，每个盒子都有自己的 self.name。
+when python call the d3 like this 
+
+
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+d3=Dog("bufan")
+python will call it like this TreeNode.__init__(d3, 5)      use "." that . will call things  TreeNode.something
+so you can see the d3 replace the self , so that way it become the object and with value 5 and 5 go to parameter which is name 
+class Dog:
+    species = "canine"        # class attribute
+
+    def __init__(self, name): # constructor
+        self.nam = name    
+        why we need do self.nam = name is because   
+        name 参数是temporarily ， 我们需要用self nam 去储存到object里面这样 。 这样是为什method底下tag操作要用self nam 去更新object的数据
+        。因为 name作为参数init执行完毕就没有了但self 可以把 name参数值储存到 d object里面。 d object 自己会有dict｛“nam“：参数｝
+    def tag(self):
+        return f"{self.nam}-{Dog.species}"   Dog.species this is the way access the attribute 
+d = Dog("Rex")  
+print(d.tag())   Rex-caninee 
+print(Dog.species)canine
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+
+
+🔑 Why self.name works
+name is passed into __init__ when you create an object.
+__init__ saves it into the object:
+python
+Copy code
+self.name = name
+So now every Dog object has its own self.name.
+When you call d.tag(), Python looks inside that specific object (d) and finds name.
+That’s why tag uses self.name → because name belongs to each individual dog.
+
+🔑 Why Dog.species is used
+species is defined directly inside the class, not in __init__.
+
+That means it’s a class attribute — shared by all dogs.
+
+To access it, you usually write Dog.species.
+
+👉 You could also write self.species (because Python will check the instance, then fall back to the class).
+Both work:
+python
+Copy code
+def tag(self):
+    return f"{self.name}-{self.species}"  # also valid
+But many developers prefer Dog.species to make it obvious it’s shared by all dogs.
+ . Where does self.name = name save? !!!!!
+When you write:
+class Dog:
+    def __init__(self, name):
+        self.name = name   # save the parameter into the object
+and then do:
+d1 = Dog("Rex")
+Python does:
+Create a new empty object d1.
+Call Dog.__init__(d1, "Rex").
+Inside __init__:
+self = d1
+name = "Rex"
+self.name = name → creates an attribute called name inside that object and sets it to "Rex". 
+we need self.name so it can  store like this  d1.__dict__ = {"name": "Rex"}
+So now d1 has its own storage space (called a namespace) that looks like:
+d1.__dict__ = {"name": "Rex"}
+🏗️ 2. What if multiple objects are created?
+d1 = Dog("Rex")
+d2 = Dog("Bella")
+For d1:
+self = d1
+Saves self.name = "Rex" →
+d1.__dict__ = {"name": "Rex"}# {'name': 'Rex'}
+For d2:
+self = d2
+Saves self.name = "Bella" →
+d2.__dict__ = {"name": "Bella"} # {'name': 'Bella'}
+So each object has its own copy of the name attribute.
+They don’t overwrite each other because they’re stored in separate namespaces.
+ 
+     
+             ┌─────────────────────────────┐
+             │          Dog (class)        │
+             │ ─────────────────────────── │<─── shared by ALL dogs
+             │ species = "canine"          │   <── class attribute (shared)
+             │ __init__ = function(...)  
+               self.name = name             │   <── constructor
+             │ def tag (self):
+                      print(bb)            │   <── method
+             └─────────────────────────────┘
+                        ▲
+                        │  (link: d looks here for methods/attrs it doesn’t have)            │
+                       │
+   ┌───────────┴───────────────┐
+   │                           │
+┌───────────────┐       ┌───────────────┐
+│   d1 (object) │       │   d2 (object) │ 
+│ __dict__:     │       │ __dict__:     │
+│   name:"Rex"  │       │   name:"Bella"│
+└───────────────┘       └───────────────┘
+we can see that those object do not see the inside class function tag it only store the init and attribute stuff and class stuff 
+to use method we need to do d1=Dog("bb") d1.(tag) the d1 is linked to Dog, so it can use those methods when needed.
+d = Dog("Rex")
+print(d.tag())
+d.tag() → Python finds tag in the class, not the object.
+Python automatically passes d as self.
+That’s why we always write self in method definitions: it represents the object that called the method.
+When you do: d.tag()
+Python checks in this order (using the link to the class):
+d.dict → the object’s own storage (attributes made with self.xxx).
+print(d.__dict__)   # {'name': 'Rex'}
+👉 No tag here.
+2. d.class.dict → the class Dog where methods and class variables live.
+print(Dog.__dict__.keys())
+# includes: 'species', '__init__', 'tag', ...
+3 If not found, it would check parent classes (inheritance chain), then built-ins.
+print(Dog.tag(d))   # same as d.tag()
+
+When you call Dog.tag(d):
+def tag(self):
+    return f"{self.name}-{Dog.species}"
+
+self = d (because you passed d)
+self.name looks in d.__dict__: 'Rex'
+Dog.species comes from the class 
+
+so Returns "Rex-canine"
+
+
+ ┌───────────┴───────────────┐
+
+/////////////////////////////////////////////////
+how is object dict work 
+class BankAccount:
+    def __init__(self, balance):
+        self.balance = balance
+    def deposit(self, amount):
+        self.balance += amount
+
+a = BankAccount(500)
+
+BankAccount.deposit(a, 100)  # step 1
+a.deposit(120)               # step 2
+
+print(a.balance)             # step 3
+Step by step:
+a = BankAccount(500)
+Creates object a.
+Runs __init__: a.balance = 500.
+Now:
+python
+Copy code
+a.__dict__ == {'balance': 500}
+BankAccount.deposit(a, 100)
+This is the manual way.
+Calls deposit(self=a, amount=100).
+Inside: a.balance += 100 → 600.
+Now:
+python
+Copy code
+a.__dict__ == {'balance': 600}
+a.deposit(120)
+Normal way (Python automatically passes self=a).
+Inside: a.balance += 120 → 720.
+Now:
+python
+Copy code
+a.__dict__ == {'balance': 720}
+print(a.balance)
+This does not print the whole object.
+It just looks inside a.__dict__ for "balance" and gives you the value.
+So it prints:
+
+Copy code
+720
+✅ Answer:
+print(a.balance) prints the stored attribute value (from the object’s internal dictionary), not the whole object
+
+
+
+//////////////////////////////////////////////////////////////
+w
+
+class call class ::::
+🏗️ 1. Basic nested class
+class Outer:
+    class Inner:
+        def __init__(self, msg):
+            self.msg = msg
+        def show(self):
+            print("Inner says:", self.msg)
+
+# Create Inner object through Outer
+i = Outer.Inner("hello")
+i.show()
+
+
+Output
+
+Inner says: hello
+
+
+🔑 Here:
+
+Inner is inside Outer.
+
+To access it, you must write Outer.Inner.
+
+You’re not copying anything — Inner just lives in Outer.__dict__ like a variable.
+
+🏗️ 2. Why nest a class?
+
+To group related things.
+
+Example: Car has a nested Engine class, because engine only makes sense with cars.
+
+class Car:
+    def __init__(self, model):
+        self.model = model
+        self.engine = Car.Engine(200)  # create Engine object
+    
+    class Engine:
+        def __init__(self, hp):
+            self.hp = hp
+        def info(self):
+            print(f"Engine power: {self.hp} HP")
+
+c = Car("Tesla")
+c.engine.info()
+
+
+Output
+
+Engine power: 200 HP
+🏗️ 3. Class calling another class
+Sometimes one class creates or uses another class inside its methods.
+class Person:
+    def __init__(self, name):
+        self.name = name
+        self.address = None
+    class Address:
+        def __init__(self, city, country):
+            self.city = city
+            self.country = country
+    def set_address(self, city, country):
+        self.address = Person.Address(city, country)
+p = Person("Alice")
+p.set_address("Seattle", "USA")
+print(p.name, "lives in", p.address.city, p.address.country)
+Output
+Alice lives in Seattle USA
+A class is just an object in Python.
+When you write a class inside another, the inner class becomes an attribute of the outer class.
+class Bank:
+    def __init__(self, balance):
+        self.balance = balance
+    class Card:  # nested class (just namespaced under Bank)
+        def __init__(self, bank, number):
+            self.bank = bank      # explicit link to outer *instance*
+            self.number = number
+
+        def swipe(self, amt):
+            self.bank.balance -= amt
+
+b = Bank(1000)
+c = Bank.Card(b, "1234")   # create inner class instance
+c.swipe(40)
+print(b.balance)  # 960
+When to use
+
+Nested def: tiny helper, algorithm steps, keep scope clean.
+
+Nested class: namespacing related types (e.g., Config, Errors, Builder, DTO).
+Inline = scribble note on the side.
+Use nested helper only if it makes your code cleaner (more readable, less repeated logic).
+
+Use full method if you need the logic everywhere in the class.
+Use closure if you need a function that carries its own memory.
+
+Otherwise, just use normal functions or classes.

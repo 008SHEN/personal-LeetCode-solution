@@ -1,0 +1,555 @@
+
+def vv ():
+    print("b")
+
+def add(a,b):
+    vv()
+    return a+b
+x=add(3,4)
+print(x)
+# this will print out the b first becuase 
+# when it call the function inside it jump to that function which inside vv is print b then it will jump back itself add function and run 
+# next line of code which is return a+ b 
+
+def f1(x):
+    return f2(x) + 1
+def f2(y):
+    return f3(y) * 2
+def f3(z):
+    return z - 1
+result = f1(5)
+print(result)
+函数内部使用的名称必须与函数内部定义的参数或变量相匹配。
+参数 parameter = 函数定义中的变量（“占位符”）。 实参 arguemnt = 调用函数时传入的实际值。
+which mean the f1(x ) #the x must be same inside def x they have to be same  and the x is the  PARAMETER
+     def f1(x):
+      x=2 
+      return(x)      
+y=f1(6) 
+money = 500
+name = input("enter you name ") bufan 
+def qurry():
+    print(f"hello{name}, you blance is {money}")
+#this print the hello bufan , you blance is 500
+# which used the global vriables , since there isnt local varibales
+for this case:
+money = 500
+name = input("enter you name ")   i will enter bufan to name   
+    def qurry():
+    money =200 #local variable 
+    name="bb"
+    print(f"hello{name}, you blance is {money}")
+    #since there is local variable which is will print the bb and 200 not bufan or 500 
+# so this ways we call that Reading  which is fine 
+# vs but for  modifying if we to use local variables like this without telling Python it’s global, you’ll get an error or unexpected behavior.
+money = 500
+def qurry(): 
+    # you need global to access 
+    money += 100   # UnboundLocalError: local variable 'money' referenced before assignment
+the way to fix we use global to access to modify :
+money = 499
+def qurry():
+    global money 
+    money +=100
+print(qurry)#599
+or we dont modify the money like this 
+def qurry(money, base):
+    return money + base
+money = 500
+money = qurry(money, 100)
+print(money)   # 600
+///
+def demo_local():
+    x = 10  # local variable
+    print("local x =", x)
+demo_local()       # local x = 10
+print(x)           # ❌ NameError, x is not defined outside
+👉 x only exists inside demo_local.
+y = 20  # global variable
+def demo_global():
+    print("global y =", y)
+demo_global()      # global y = 20
+print("outside y =", y)  # outside y = 20
+1️⃣ Function parameters vs arguments
+Parameter: The name you define in the function.
+Argument: The value you pass when calling the function.
+Example:
+def f(x):      # x is a parameter
+    return x + 1
+print(f(5))    # 5 is the argument
+✅ Here, parameter (x) and argument (5) do not have to “match”.
+You can name the parameter anything (a, num, g), it’s local to the function.
+The argument is just a value; it doesn’t have a name outside the call.
+You can create local variables inside the function; their names don’t need to match anything outside.
+def add_one(num):
+    result = num + 1   # result is local
+    return result
+print(add_one(10))     # prints 11
+
+result is local to add_one. You can call it x, res, banana—Python only cares about the scope.
+3️⃣ When names must match
+When you want to use a variable inside a function, it must be defined or passed in the current scope.
+x = 10
+def f():
+    return x + 1   # uses global x
+print(f())          # prints 11
+But if do like 
+money = 500
+def qurry():
+    money += 100   ❌ error  still get UnboundLocalError, 
+    because Python treats money as a local variable due to the += assignment, but it hasn’t been initialized locally. 
+
+    return money  +1  ❌ error  still get UnboundLocalError,  trade this as local 
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Rule: Python looks for the variable in the local scope first, then outer/global scopes. If it can’t find it → NameError.
+Summary Table
+Case	Can names differ?	Notes
+Function parameter vs argument	✅ Yes	Argument can be any value; parameter is local
+Local variable inside function	✅ Yes	Can be any name; only matters inside function
+Using a variable inside function without defining it	❌ Must exist in scope	Either parameter, local, or global
+Calling another function	✅ Parameter names in callee don’t need to match caller	Only order of arguments 
+
+!!!!!!!!!!!!!!!!!
+ the LEGB (Local → Enclosing → Global → Built-in) rule by examples. Let’s go step by step with simple experiments you can copy-paste into Python and watch what happens.
+!!!!!!!!!!!!!!!!
+variable scope = where a variable is visible and accessible 
+first look local then enclosed then global then built in 
+🧪 Step 1. Local (L)
+def test_local():
+    x = 10  # local variable
+    print("Inside function:", x)
+test_local()
+# print(x)   # ❌ Error, x is not visible outside
+👉 Variables created inside a function are local to that function.
+🧪 Step 2. Global (G)
+x = 20  # global variable
+def test_global():
+      # this part area is enclosing 
+    print("Inside function, global x:", x)
+test_global()
+Python doesn’t find x inside the local function, so it looks in the Global scope.
+print("Outside function:", x)  can see it 
+output is "Outside function:20 
+🧪 Step 3. Local hides Global
+y = 50  # global
+def test_conflict():
+    y = 99   # local (hides global)
+    print("local y =", y)
+
+test_conflict()
+print("global y =", y)
+
+👉 Local variables shadow global variables with the same name.
+🧪 Step 4. Enclosing (E)
+def outer():
+    z = "enclosing variable"
+    def inner():
+        print(z)  # no local z, so Python looks in outer()
+        # when there is no local z in inner it will look up so python found the z inside outer 
+    inner()
+call=outer()
+print(call)
+👉 If Python doesn’t find a variable in the local function, it looks in the enclosing function.
+
+🧪 Step 5. Built-in (B)
+print(len([1, 2, 3]))  # uses built-in len
+len = 100  # bad idea: overwrites built-in
+print(len)  # 100
+# print(len([1, 2, 3]))  # ❌ Error now
+👉 If Python doesn’t find a variable in Local, Enclosing, or Global, it uses Built-ins.
+ the enclosing we can say is more like 嵌套 
+so the way python look find variable it first check the local then enclosing nest function def() then global outer function then look for
+built in feautre like  list tupe set   etc ...
+🏗️ Functions & Classes Inside Functions
+
+🧪 Case 1 — Local wins
+x = "global"
+
+def outer():
+    x = "enclosing"
+    def inner():
+        x = "local"
+        print("inner sees:", x)  # local wins
+    inner()
+
+outer()
+
+
+Output:
+
+inner sees: local
+
+🧪 Case 2 — Enclosing wins (no local in inner)
+x = "global"
+
+def outer():
+    x = "enclosing"
+    def inner():
+        print("inner sees:", x)  # enclosing wins
+    inner()
+
+outer()
+
+Output:
+inner sees: enclosing
+🧪 Case 3 — Global wins (no local, no enclosing)
+x = "global"
+def outer():
+    def inner():
+        print("inner sees:", x)  # global wins as long as you dont do assinment python can play legb rule 
+    inner()
+outer()
+Output:
+inner sees: global
+🧪 Case 4 — Built-in wins (no local, no enclosing, no global)
+def outer():
+    def inner():
+        print(len([1,2,3]))  # built-in wins
+    inner()
+outer()
+Output:
+
+
+#  when Python executes a print() statement, it immediately sends output to the screen.
+# It doesn’t wait for the function to finish.
+# It doesn’t matter whether the function has a return or not — print() always executes right away, line by line.
+Example:
+def f():
+    print("Step 1")
+    print("Step 2")
+    return "Done"
+
+result = f()
+print("Result =", result)
+output : 
+Step 1
+Step 2
+Result = Done
+
+📝 Example 3 — Default parameter
+def greet(name, message="Hello"):
+    print(message, name)
+
+greet("Alice")                # uses default message
+greet("Bob", "Good morning")  # custom argument
+Output:
+Hello Alice
+Good morning Bob
+📝 Example 4 — Positional vs Keyword arguments
+def intro(name, age):
+    print(f"{name} is {age} years old.")
+intro("Alice", 20)        # positional arguments
+intro(age=25, name="Bob") # keyword arguments
+
+Output
+Alice is 20 years old.
+Bob is 25 years old.
+
+📝 Example 5 — Variable number of arguments
+def add_all(*numbers):   # *numbers = parameter for many arguments becuse the * the * accept all the parameter 
+    return sum(numbers)
+
+print(add_all(1, 2, 3))
+print(add_all(10, 20, 30))
+Output:
+6
+60
+) 7 
+///////////////////////////////
+A closure = a function that remembers values from the scope where it was created, even after that scope has finished executing.
+
+👉 In other words:
+def outer(greeting):
+    def inner(name):   # inner takes its own parameter
+        print(greeting, name)
+    return inner
+
+f = outer("Hello")
+f("Alice")
+f("Bob")
+Step-by-step
+Call outer("Hello")
+greeting = "Hello"
+Python defines the function inner(name) inside.
+inner uses greeting from outer → Python makes a closure.
+outer returns the inner function object.
+So now:
+
+ini
+Copy code
+f = inner   # but with closure (greeting="Hello")
+Call f("Alice")
+
+Since f is just inner, this is the same as:
+
+inner("Alice")   # with closure greeting="Hello"
+
+////
+
+////
+///
+def make_multiplier(x):
+    def multiply(y):
+        return x * y   # closure captures x
+    return multiply
+double = make_multiplier(2)
+triple = make_multiplier(3)
+
+print(double(5))  # 10  (2 * 5)
+print(triple(5))  # 15  (3 * 5)
+Here:
+
+double remembers x=2
+
+triple remembers x=3
+Both are closures.
+
+
+Example 2 — No closure (inner ignores outer variable)
+def outer(greeting):
+    def inner(name):
+        print(name)   # does not use 'greeting'
+    return inner
+f = outer("Hello")
+f("Alice")   # Alice  this print alice . no closure becuse inner insdie dont have same parameter "greeting "
+step how it work 
+def outer(name):
+    def inner():
+        print("Hello", name)
+    return inner   # returns the function object "inner"
+f = outer("Alice")
+f()
+Step-by-step
+Define outer
+Python stores a function object called outer.
+Inside it, there is code that defines inner, but inner is not created yet.
+Call outer("Alice")
+name = "Alice"
+Python now executes the body of outer.
+Inside outer:
+def inner(): ... → Python creates a function object for inner.
+It notices inner uses name (from outer), so it attaches name="Alice" into a closure.
+return inner
+The outer function returns the function object inner, not the result of running it.
+So now:
+f = inner   # f points to the inner function object
+But this inner carries a closure: it remembers name="Alice".
+Call f()
+Since f is inner, this runs the body of inner.
+Inside inner:
+Looks for name → not in local scope.
+Checks enclosing scope (outer) → finds "Alice" from the closure.
+Hello Alice
+✅ Key Answer
+Yes: f = inner because outer returned inner.
+.
+what is def 
+def is not just “code” → it creates a function object.
+That function object is stored in a variable (the function’s name).
+That’s why you can return, pass, or assign functions just like numbers or strings.
+✅ So yes — when you def something, Python automatically creates an object (a function object).
+
+/////
+What if inner() has a parameter inside the parentheses — what happens?”
+Let’s go step by step.
+📝 Example with parameter
+def outer(greeting):
+    def inner(name):   # inner now takes its own parameter
+        print(greeting, name)  this inside has greeting the outer parameter so  f(alice) is == inner(alice) 
+    return inner  # this return the object so f can be come inner object 
+f = outer("Hello")   f is a function, not an instance  
+f("Alice") # this moment f() become inner()  
+f("Bob")
+🔎 Step-by-step execution
+Define outer
+Python makes a function object outer.
+Call outer("Hello")
+greeting = "Hello"
+Inside outer, Python defines inner(name).
+inner refers to greeting from the enclosing scope → closure created.
+outer returns the function object inner.
+So now:
+f= inner   # inner remembers greeting="Hello"
+Call f("Alice")
+Runs inner(name="Alice")
+Inside inner:
+greeting comes from closure → "Hello"
+name comes from the parameter → "Alice"
+Prints:
+Hello Alice
+Call f("Bob")
+Runs inner(name="Bob")
+Uses closure greeting="Hello" + parameter name="Bob"
+Print:
+Hello Bob
+✅ Output
+Hello Alice
+Hello Bob
+
+闭包 = 一个函数，它能记住创建它的作用域中的值，即使在该作用域执行完毕之后也能记住。
+def make_multiplier(x):
+    def multiply(y):
+        return x * y   # closure captures x
+    return multiply
+double is a function type that store the value x  a
+double = make_multiplier(2) closures 
+triple = make_multiplier(3)
+print(double(5))   10  reason is 10 is beucse the def make_multiplier(x) return the multiply 
+so when double = make_multiplier(2) is mean double = the make_multiplier return function which mean double(5) =def multiply(y) 
+print(triple(5))  # 15  (3 * 5)
+Here:
+double remembers x=2 
+triple remembers x=3
+Both are closures.
+
+simple
+# in Python, a function cannot modify a variable from an outer (global) scope unless you tell it explicitly. Here’s why:
+# blance = 5000  # global variable
+
+# def saving(num):
+#     blance += num  # ❌ Python thinks 'blance' is a new local variable
+#     return blance
+# /////////////////////
+# blance = 5000 
+# def saving(num):
+#     global blance 
+#     blance += num    # this is right way 
+#     return blance
+
+
+# ✅ To have new_balance store 6000, you need to return the updated balance:
+
+# python
+# Copy code
+# blance = 5000
+
+# def saving(num):
+#     global blance
+#     blance += num
+#     return blance
+
+# new_balance = saving(1000)
+# print(new_balance)  # 6000
+In Python, functions themselves are not “equal to 1”. But what you are comparing is the value that the function returns, not the function itself.
+
+Look at your code:
+def main():
+    print(f"hello{name}")
+    return int(input("enter number "))
+while True:
+    data = main()  # <--- call main() and store its return value in 'data'    so this just compare the  main function return vaule return int(input("enter number "))
+    # and it assgin the return value  to the data so data can decide if is 1 or what to do different things 
+    if data == 1:  # <--- compare the returned value to 1  
+        num = int(input("please enter the amount you want to save "))
+        saving(num)
+        continue
+    data = main()
+Python sees the right-hand side first: main().
+main() is a function call, so Python executes the main function immediately.
+Inside main(), it runs all the code in that function (e.g., prints "hello {name}" and asks for input).
+When main() reaches the return statement, it returns a value (e.g., the integer you typed).
+
+
+def sum1(num):
+    def add(count):
+        nonlocal num #we need nonlocal we access the outer parameter num if you dont do this just num+=count python will trade the += as local 
+        num+=count
+        return num # you must do return num to return the num to the call 
+    return add
+
+x=sum1(10)
+# x(22)
+print(x(22)) # you call the x(22)  becuse we used the return num so when do  x(22) it will call  and recived the  return num value which is 32
+!!!!!!!!!!!!
+decorators
+!!!!!!!!!!
+什么是装饰器 (Decorator)?
+
+一个 函数，用来 包装另一个函数/方法。
+
+在不改变原函数代码的情况下，加上额外功能。
+
+语法：@decorator_name 放在函数上面。
+
+📝 常见装饰器 — List
+
+函数装饰器 (自定义的)
+
+def log(func):
+    def wrapper(*args, **kwargs):
+        print("Calling", func.__name__)
+        result = func(*args, **kwargs)
+        print("Done", func.__name__)
+        return result
+    return wrapper
+
+@log
+def hello(name):
+    print("Hello", name)
+
+hello("Tom")
+
+
+👉 输出：
+
+Calling hello
+Hello Tom
+Done hello
+
+
+@staticmethod
+
+定义一个静态方法，不需要 self 或 cls。
+
+class Bank:
+    @staticmethod
+    def info():
+        return "Bank rules"
+print(Bank.info())
+
+
+@classmethod
+
+第一个参数是 cls (类本身)，而不是对象。
+
+class Bank:
+    bank_name = "ABC"
+    @classmethod
+    def get_name(cls):
+        return cls.bank_name
+print(Bank.get_name())
+
+
+@property
+
+让方法看起来像属性。
+
+class Bank:
+    def __init__(self, balance):
+        self._balance = balance
+
+    @property
+    def balance(self):
+        return self._balance
+
+b = Bank(100)
+print(b.balance)   # 像属性一样访问，不用加()
+
+
+标准库里的常用装饰器
+
+functools.lru_cache → 缓存函数结果，加快重复调用。
+
+functools.wraps → 保留被装饰函数的名字/文档。
+
+from functools import lru_cache
+
+@lru_cache(maxsize=3)
+def fib(n):
+    if n < 2:
+        return n
+    return fib(n-1) + fib(n-2)
+
+print(fib(10))  # 很快

@@ -1,0 +1,59 @@
+Abstraction = Design level
+
+Focuses on what features to expose, not how they’re implemented.
+
+Like designing an interface, API, or user manual.
+
+Example:
+
+ATM shows deposit / withdraw / check balance
+
+It hides database queries, encryption, network calls
+
+👉 You’re “designing” the surface people interact with.
+
+🔒 Encapsulation = Implementation detail
+
+Focuses on how to protect data and group things.
+
+Makes sure internal state can’t be messed with directly.
+
+Example:
+
+ATM balance is stored in a secure database, not editable by the user.
+
+You must go through safe functions (deposit(), withdraw()).
+
+📝 Side-by-side
+
+Abstraction → design the outside view
+
+Encapsulation → hide and protect the inside parts
+
+
+✅ So yes:
+
+Abstraction = more like design (what the outside world sees).
+
+Encapsulation = more like implementation safety (how the inside is hidden).
+
+from abc import ABC, abstractmethod
+
+# Abstraction (design/interface)
+class Vehicle(ABC):
+    @abstractmethod
+    def start(self):
+        pass
+
+# Encapsulation (implementation detail)
+class Car(Vehicle):
+    def __init__(self):
+        self.__engine_on = False  # private variable
+
+    def start(self):
+        self.__engine_on = True   # safe controlled change
+        print("Car engine started")
+
+my_car = Car()
+my_car.start()        # abstraction: we only call start()
+# my_car.__engine_on  # ❌ can't access directly (encapsulation)
